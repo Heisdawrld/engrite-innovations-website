@@ -110,6 +110,10 @@ mediaGallery:
     caption: On-site borehole water infrastructure drilling in Gbagada Phase 1
     category: actual
     date: Nov 2026
+  - src: /img/ig/crest-residence-rig-site.webp
+    caption: On-site drilling rig & steel reinforcement cages prepared in Gbagada Phase 1
+    category: actual
+    date: Dec 2026
   - src: /img/crest-residence-rooftop-v2.webp
     caption: Rooftop lounge and wellness terrace
     category: interior
@@ -117,20 +121,21 @@ mediaGallery:
     caption: Aerial massing and rooftop pergola lounge — Gbagada Phase 1
     category: exterior
 handoverMedia:
-  eyebrow: Site Update Reel
-  title: Active Foundation Works in Gbagada
-  summary: Ongoing groundwork and steel-reinforcement foundation works on site at Crest Residence, Gbagada Phase 1.
-  videoSrc: /video/crest-rooftop-aerial.mp4
-  posterSrc: /img/crest-residence-cover-v2.webp
+  eyebrow: Current Site Video
+  title: Borehole & Substructure Works on Site
+  summary: Live site clip from Crest Residence in Gbagada Phase 1 showing borehole/drilling rig operations alongside prepared steel reinforcement cages.
+  videoSrc: /video/crest-residence-site-current.mp4
+  posterSrc: /img/ig/crest-residence-rig-site.webp
   instagramUrl: https://www.instagram.com/engriteinnovations_/reel/DhNantNogM-/
   date: Dec 2026 · Gbagada Phase 1
 milestones:
   - stage: Site Mobilisation & Borehole Infrastructure
-    date: Nov 2026
+    date: Nov – Dec 2026
     status: completed
-    summary: Site clearing, perimeter setup, and borehole water infrastructure completed on site.
+    summary: Site clearing, perimeter setup, and on-site borehole water drilling completed in Gbagada Phase 1.
     photos:
       - /uploads/whatsapp-image-2026-11-13-at-10.01.23-am.jpeg
+      - /img/ig/crest-residence-rig-site.webp
   - stage: Substructure & Foundation Works
     date: In Progress
     status: active

@@ -87,52 +87,58 @@ tourScenes:
     title: 360° Tour Preview
     image: /img/sinai-spaces-cover-v2.webp
 mediaGallery:
-  - src: /img/sinai-spaces-cover-v2.webp
-    caption: Sinai Spaces main elevation — Abule Ijesha, Akoka
-    category: exterior
-  - src: /img/ig/sinai-spaces-site-1.webp
-    caption: Multi-storey reinforced concrete superstructure on site in Yaba / Akoka
+  - src: /img/ig/sinai-spaces-current-front.webp
+    caption: Current exterior progress — plastered facade with casement windows installed in Abule Ijesha, Akoka
     category: actual
-    date: Site Capture
+    date: Dec 2026
+  - src: /img/sinai-spaces-cover-v2.webp
+    caption: Sinai Spaces main architectural elevation — Abule Ijesha, Akoka
+    category: exterior
+  - src: /img/ig/sinai-spaces-current-side.webp
+    caption: Corner elevation showing completed external plastering and upper-floor window fit-out
+    category: actual
+    date: Dec 2026
   - src: /img/sinai-spaces-front-golden-v2.webp
     caption: Warm afternoon facade and gated resident parking court
     category: exterior
+  - src: /img/ig/sinai-spaces-site-1.webp
+    caption: Earlier superstructure stage — reinforced concrete frame & blockwork
+    category: actual
+    date: Earlier Stage
   - src: /img/ig/sinai-spaces-site-2.webp
-    caption: Interior unit blockwork and electrical conduit installation on site
+    caption: Internal unit blockwork and first-fix electrical conduit installation
     category: actual
-    date: Site Capture
-  - src: /img/ig/sinai-spaces-site-3.webp
-    caption: Upper-floor studio and mini-flat structural shell during construction
-    category: actual
-    date: Site Capture
+    date: Earlier Stage
   - src: /img/sinai-spaces-front-dusk-v2.webp
     caption: Evening exterior lighting and security perimeter
     category: exterior
 handoverMedia:
-  eyebrow: Site & Craftsmanship
-  title: Building Sinai Spaces
-  summary: From structural concrete framing to internal services and inverter power — documented progress across our 17-year leasehold studios and mini flats.
-  posterSrc: /img/ig/sinai-spaces-site-1.webp
+  eyebrow: Current Site Video
+  title: Plastering & Window Fit-Out at Sinai Spaces
+  summary: Latest Dec 2026 on-site walkthrough showing external plastering, architectural trim lines, and casement windows fitted across Sinai Spaces in Abule Ijesha, Akoka.
+  videoSrc: /video/sinai-spaces-site-current.mp4
+  posterSrc: /img/ig/sinai-spaces-current-front.webp
   instagramUrl: https://www.instagram.com/engriteinnovations_/reel/DfO52M2RlhG/
-  date: Abule Ijesha, Akoka
+  date: Dec 2026 · Abule Ijesha, Akoka
 milestones:
-  - stage: Structural & Envelope Works
+  - stage: Superstructure & Blockwork
     date: Phase 01
     status: completed
-    summary: Multi-storey concrete frame, blockwork, and gated compound layout executed on site in Abule Ijesha, Akoka.
+    summary: Multi-storey reinforced concrete frame, blockwork, and internal first-fix conduits completed on site.
     photos:
       - /img/ig/sinai-spaces-site-1.webp
-      - /img/ig/sinai-spaces-site-3.webp
-  - stage: Electrical, Plumbing & Inverter Fit-Out
-    date: Phase 02
-    status: completed
-    summary: First-fix electrical conduits, solar/inverter power infrastructure, and Standard & Premium unit finishes.
-    photos:
       - /img/ig/sinai-spaces-site-2.webp
-  - stage: 17-Year Lease Allocation
+  - stage: External Plastering & Window Installation
+    date: Dec 2026
+    status: completed
+    summary: Full exterior rendering, architectural facade detailing, and casement window installation in Abule Ijesha, Akoka.
+    photos:
+      - /img/ig/sinai-spaces-current-front.webp
+      - /img/ig/sinai-spaces-current-side.webp
+  - stage: Final Finishes, Inverter Power & 17-Year Lease Allocation
     date: Active Selling
     status: active
-    summary: Studio and 1-bedroom units open for owner-occupation, long-term rental, or approved shortlet operations.
+    summary: Final painting, inverter power fit-out, and unit allocation underway for owner-occupiers and rental/shortlet investors.
 useCases:
   - Live in it — your own Lagos address
   - Explore managed rental income using the 14% target gross-yield assumption
