@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { CalendarDays, Clock, MapPin, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { SETTINGS } from "@/lib/settings";
 import {
   Dialog,
   DialogContent,
@@ -26,6 +28,7 @@ const TIME_SLOTS = [
 
 export function BookingWidget() {
   const { toast } = useToast();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<string>("");
@@ -33,7 +36,6 @@ export function BookingWidget() {
   const [loading, setLoading] = useState(false);
   const [days, setDays] = useState<Date[]>([]);
   const [contact, setContact] = useState({ name: "", email: "", phone: "" });
-  const formRef = useRef<HTMLFormElement>(null);
 
   // Generate dates client-side only to avoid hydration mismatch — dates are
   // time-relative and must be computed after mount.
@@ -50,7 +52,15 @@ export function BookingWidget() {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  const handleConfirm = (e: React.FormEvent) => {
+  const formattedDate = selectedDate
+    ? selectedDate.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+      })
+    : "";
+
+  const handleConfirm = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedDate || !selectedSlot) {
       toast({
@@ -68,20 +78,50 @@ export function BookingWidget() {
       });
       return;
     }
+
     setLoading(true);
-    // Submit to Netlify Forms via native POST (same pattern as contact form)
-    if (formRef.current) {
-      formRef.current.submit();
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(SETTINGS.contact.email)}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `Site Visit Booking (${mode === "in-person" ? "In Person" : "Virtual"}) — ${contact.name}`,
+            _template: "table",
+            _captcha: "false",
+            _replyto: contact.email,
+            name: contact.name,
+            email: contact.email,
+            phone: contact.phone || "Not provided",
+            visit_type:
+              mode === "in-person"
+                ? "In-Person Inspection (Lagos)"
+                : "Virtual Video Walkthrough",
+            preferred_date: formattedDate,
+            preferred_time: selectedSlot,
+          }),
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error(`Booking failed (${response.status})`);
+      }
+
+      setOpen(false);
+      router.push("/thank-you");
+    } catch {
+      setLoading(false);
+      toast({
+        variant: "destructive",
+        title: "Could not submit booking",
+        description: `Please check your connection or email ${SETTINGS.contact.email}.`,
+      });
     }
   };
-
-  const formattedDate = selectedDate
-    ? selectedDate.toLocaleDateString("en-US", {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-      })
-    : "";
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -102,34 +142,13 @@ export function BookingWidget() {
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] w-[95vw] max-w-2xl overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="font-serif text-2xl text-[#102357]">
-            Book a Site Visit
+          <DialogTitle className="font-serif text-2xl text-[#071128]">
+            Schedule a Private Site Visit
           </DialogTitle>
           <DialogDescription>
             Choose a date and time that works for you. We&apos;ll confirm within 2 hours via email or WhatsApp.
           </DialogDescription>
         </DialogHeader>
-
-        {/* Hidden Netlify form (submitted natively) */}
-        <form
-          ref={formRef}
-          name="booking"
-          method="POST"
-          data-netlify="true"
-          netlify-honeypot="botField"
-          action="/thank-you"
-          className="hidden"
-          aria-hidden="true"
-        >
-          <input type="hidden" name="form-name" value="booking" />
-          <input type="text" name="botField" style={{ display: "none" }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <input type="hidden" name="name" value={contact.name} />
-          <input type="hidden" name="email" value={contact.email} />
-          <input type="hidden" name="phone" value={contact.phone} />
-          <input type="hidden" name="mode" value={mode} />
-          <input type="hidden" name="date" value={formattedDate} />
-          <input type="hidden" name="slot" value={selectedSlot} />
-        </form>
 
         {/* Visible form */}
         <form onSubmit={handleConfirm} className="mt-4 space-y-5">

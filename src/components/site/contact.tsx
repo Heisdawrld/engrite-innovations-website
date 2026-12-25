@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ScrollReveal } from "./scroll-reveal";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,12 +15,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useLanguage } from "@/components/providers/language-provider";
+import { useToast } from "@/hooks/use-toast";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { BookingWidget } from "./booking-widget";
 import { SETTINGS } from "@/lib/settings";
 
 export function Contact() {
   const { t } = useLanguage();
+  const router = useRouter();
+  const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const primaryPhoneHref = `tel:${SETTINGS.contact.phonePrimary.replace(/[^\d+]/g, "")}`;
   const secondaryPhoneHref = `tel:${SETTINGS.contact.phoneSecondary.replace(/[^\d+]/g, "")}`;
@@ -30,19 +34,58 @@ export function Contact() {
     phone: "",
     interest: "",
     message: "",
+    botField: "",
   });
 
   const setField = (field: keyof typeof form, value: string) =>
     setForm((f) => ({ ...f, [field]: value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
-    // Don't preventDefault — let the form submit natively to Netlify Forms.
-    // We only set loading state for UX. The native POST goes through regardless.
-    if (!form.firstName || !form.lastName || !form.email) {
-      e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.firstName || !form.lastName || !form.email) return;
+
+    if (form.botField) {
+      router.push("/thank-you");
       return;
     }
+
     setLoading(true);
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(SETTINGS.contact.email)}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `New Website Enquiry — ${form.firstName} ${form.lastName}`,
+            _template: "table",
+            _captcha: "false",
+            _replyto: form.email,
+            name: `${form.firstName} ${form.lastName}`.trim(),
+            email: form.email,
+            phone: form.phone || "Not provided",
+            interest: form.interest || "General Enquiry",
+            message: form.message || "—",
+          }),
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error(`Submission failed (${response.status})`);
+      }
+
+      router.push("/thank-you");
+    } catch {
+      setLoading(false);
+      toast({
+        variant: "destructive",
+        title: "Could not send message",
+        description: `Please check your connection or email us directly at ${SETTINGS.contact.email}.`,
+      });
+    }
   };
 
   return (
@@ -106,21 +149,21 @@ export function Contact() {
 
           <ScrollReveal delay={120}>
             <form
-              method="POST"
-              data-netlify="true"
-              netlify-honeypot="botField"
-              name="contact"
-              action="/thank-you"
               onSubmit={handleSubmit}
               className="flex flex-col gap-4 border border-[#071128]/10 bg-[#f7f7f2] p-6 sm:p-10"
               aria-label="Contact form"
             >
               {/* Honeypot — hidden from humans, bots will fill it */}
-              <input type="text" name="botField" className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-              {/* form-name tells Netlify which form was submitted */}
-              <input type="hidden" name="form-name" value="contact" />
-              {/* Hidden input to serialize the Radix Select value (which doesn't render a native <select>) */}
-              <input type="hidden" name="interest" value={form.interest} />
+              <input
+                type="text"
+                name="botField"
+                value={form.botField}
+                onChange={(e) => setField("botField", e.target.value)}
+                className="sr-only"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="first-name" className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#071128]">
