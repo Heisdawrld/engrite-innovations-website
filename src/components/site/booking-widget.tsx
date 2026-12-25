@@ -86,16 +86,16 @@ export function BookingWidget() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="group flex w-full items-center gap-3 text-left">
-          <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#1F7A3A]/10 text-[#1F7A3A]">
-            <CalendarDays className="h-5 w-5" />
+        <button className="group flex w-full items-center gap-4 border border-[#071128]/10 bg-[#f7f7f2] p-4 text-left transition-colors hover:border-[#1f7f39]/45">
+          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center bg-[#071128] text-[#9be15d] transition-colors group-hover:bg-[#1f7f39] group-hover:text-white">
+            <CalendarDays className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#102357]">
-              Book a Site Visit
+            <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#071128]">
+              Schedule a Private Site Visit
             </div>
-            <div className="mt-0.5 text-xs text-[#6b7280]">
-              Schedule a 90-minute guided tour or virtual walkthrough
+            <div className="mt-0.5 text-xs text-[#596174]">
+              90-minute guided inspection in Lagos or virtual walkthrough
             </div>
           </div>
         </button>

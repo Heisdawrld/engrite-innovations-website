@@ -86,6 +86,53 @@ tourScenes:
   - id: matterport-preview
     title: 360° Tour Preview
     image: /img/sinai-spaces-cover-v2.webp
+mediaGallery:
+  - src: /img/sinai-spaces-cover-v2.webp
+    caption: Sinai Spaces main elevation — Abule Ijesha, Akoka
+    category: exterior
+  - src: /img/ig/sinai-spaces-site-1.webp
+    caption: Multi-storey reinforced concrete superstructure on site in Yaba / Akoka
+    category: actual
+    date: Site Capture
+  - src: /img/sinai-spaces-front-golden-v2.webp
+    caption: Warm afternoon facade and gated resident parking court
+    category: exterior
+  - src: /img/ig/sinai-spaces-site-2.webp
+    caption: Interior unit blockwork and electrical conduit installation on site
+    category: actual
+    date: Site Capture
+  - src: /img/ig/sinai-spaces-site-3.webp
+    caption: Upper-floor studio and mini-flat structural shell during construction
+    category: actual
+    date: Site Capture
+  - src: /img/sinai-spaces-front-dusk-v2.webp
+    caption: Evening exterior lighting and security perimeter
+    category: exterior
+handoverMedia:
+  eyebrow: Site & Craftsmanship
+  title: Building Sinai Spaces
+  summary: From structural concrete framing to internal services and inverter power — documented progress across our 17-year leasehold studios and mini flats.
+  posterSrc: /img/ig/sinai-spaces-site-1.webp
+  instagramUrl: https://www.instagram.com/engriteinnovations_/reel/DfO52M2RlhG/
+  date: Abule Ijesha, Akoka
+milestones:
+  - stage: Structural & Envelope Works
+    date: Phase 01
+    status: completed
+    summary: Multi-storey concrete frame, blockwork, and gated compound layout executed on site in Abule Ijesha, Akoka.
+    photos:
+      - /img/ig/sinai-spaces-site-1.webp
+      - /img/ig/sinai-spaces-site-3.webp
+  - stage: Electrical, Plumbing & Inverter Fit-Out
+    date: Phase 02
+    status: completed
+    summary: First-fix electrical conduits, solar/inverter power infrastructure, and Standard & Premium unit finishes.
+    photos:
+      - /img/ig/sinai-spaces-site-2.webp
+  - stage: 17-Year Lease Allocation
+    date: Active Selling
+    status: active
+    summary: Studio and 1-bedroom units open for owner-occupation, long-term rental, or approved shortlet operations.
 useCases:
   - Live in it — your own Lagos address
   - Explore managed rental income using the 14% target gross-yield assumption

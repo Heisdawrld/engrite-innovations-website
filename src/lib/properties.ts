@@ -1,6 +1,6 @@
 import { GENERATED_PROPERTIES } from "./content-generated";
 
-export type PropertyStatus = "under-construction" | "last-units" | "off-plan" | "sample-units-open";
+export type PropertyStatus = "completed" | "under-construction" | "last-units" | "off-plan" | "sample-units-open";
 
 export type PropertyUnit = {
   name: string;
@@ -21,6 +21,35 @@ export type PropertyTourScene = {
   title: string;
   image: string;
   hotSpots?: { yaw: number; pitch: number; target: string; label: string }[];
+};
+
+export type GalleryCategory = "actual" | "exterior" | "interior";
+
+export type PropertyGalleryItem = {
+  src: string;
+  caption: string;
+  category: GalleryCategory;
+  date?: string;
+  isPlaceholder?: boolean;
+};
+
+export type PropertyMilestone = {
+  stage: string;
+  date: string;
+  status: "completed" | "active" | "upcoming";
+  summary: string;
+  photos?: string[];
+};
+
+export type PropertyHandoverMedia = {
+  eyebrow?: string;
+  title: string;
+  summary: string;
+  videoSrc?: string;
+  posterSrc?: string;
+  instagramUrl?: string;
+  date?: string;
+  isPlaceholder?: boolean;
 };
 
 export type Property = {
@@ -48,6 +77,9 @@ export type Property = {
   annualReturn: number;
   useCases?: string[];
   valuePillars?: string[];
+  mediaGallery?: PropertyGalleryItem[];
+  milestones?: PropertyMilestone[];
+  handoverMedia?: PropertyHandoverMedia;
 };
 
 type RawProperty = Omit<Property, "description"> & {
@@ -85,6 +117,9 @@ function normalize(raw: RawProperty): Property {
     annualReturn: Math.round((raw.annualReturn ?? 0) * 100) / 100,
     useCases: raw.useCases,
     valuePillars: raw.valuePillars,
+    mediaGallery: raw.mediaGallery,
+    milestones: raw.milestones,
+    handoverMedia: raw.handoverMedia,
   };
 }
 

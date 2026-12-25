@@ -45,6 +45,9 @@ collections:
     summary: "{{name}} — {{location}}"
     sortable_fields: ["name", "status", "startingPrice"]
     view_filters:
+      - label: "Completed"
+        field: status
+        pattern: "completed"
       - label: "Active Selling"
         field: status
         pattern: "under-construction"
@@ -70,6 +73,7 @@ collections:
         widget: "select"
         hint: "Pick the one that matches where the property is right now"
         options:
+          - { label: "✅ Completed", value: "completed" }
           - { label: "🚧 Under Construction", value: "under-construction" }
           - { label: "🏠 Sample Units Open", value: "sample-units-open" }
           - { label: "📐 Off-Plan (Pre-Launch)", value: "off-plan" }
@@ -159,6 +163,60 @@ collections:
           - { name: "id", label: "Scene ID", widget: "string", hint: "Short name like 'exterior' or 'lobby'" }
           - { name: "title", label: "Scene Title", widget: "string", hint: "Shown to viewers" }
           - { name: "image", label: "360° Photo", widget: "image" }
+
+      # ===========================================================
+      # 🏗️ CATEGORIZED GALLERY, HANDOVER VIDEO & SITE UPDATES
+      # ===========================================================
+      - name: "mediaGallery"
+        label: "🖼️ Categorized Photo Gallery (with captions)"
+        widget: "list"
+        required: false
+        hint: "Categorize real photos vs exteriors and interiors so visitors can filter them cleanly."
+        fields:
+          - { name: "src", label: "Photo", widget: "image" }
+          - { name: "caption", label: "Caption", widget: "string", hint: "Example: 'Completed front elevation on Morocco Road, Yaba'" }
+          - name: "category"
+            label: "Category"
+            widget: "select"
+            options:
+              - { label: "Actual Site / Completed Photo", value: "actual" }
+              - { label: "Architecture & Exterior", value: "exterior" }
+              - { label: "Interiors & Amenities", value: "interior" }
+            default: "actual"
+          - { name: "date", label: "Capture Date (optional)", widget: "string", required: false, hint: "Example: 'Nov 2026' or 'Handover 2026'" }
+      - name: "handoverMedia"
+        label: "🎬 Handover or Site Update Video (9:16 Reel / MP4)"
+        widget: "object"
+        required: false
+        fields:
+          - { name: "eyebrow", label: "Small Label", widget: "string", required: false, hint: "Example: 'Handover Film' or 'Site Reel'" }
+          - { name: "title", label: "Video Title", widget: "string", required: false }
+          - { name: "summary", label: "Short Caption", widget: "text", required: false }
+          - { name: "videoSrc", label: "MP4 Video Path or Upload", widget: "file", required: false }
+          - { name: "posterSrc", label: "Video Cover Photo", widget: "image", required: false }
+          - { name: "instagramUrl", label: "Instagram Post URL (optional)", widget: "string", required: false }
+          - { name: "date", label: "Date Label", widget: "string", required: false }
+      - name: "milestones"
+        label: "📋 Construction & Handover Milestones"
+        widget: "list"
+        required: false
+        fields:
+          - { name: "stage", label: "Stage Title", widget: "string", hint: "Example: 'Keys Handed Over' or 'Groundwork & Borehole'" }
+          - { name: "date", label: "Date", widget: "string", hint: "Example: 'Nov 2026'" }
+          - name: "status"
+            label: "Stage Status"
+            widget: "select"
+            options:
+              - { label: "Completed", value: "completed" }
+              - { label: "Active Stage", value: "active" }
+              - { label: "Upcoming", value: "upcoming" }
+            default: "completed"
+          - { name: "summary", label: "Short Update Note", widget: "text" }
+          - name: "photos"
+            label: "Stage Photos (optional)"
+            widget: "list"
+            required: false
+            field: { name: "photo", label: "Photo", widget: "image" }
 
       # ===========================================================
       # ⚙️ ADVANCED (usually leave alone)

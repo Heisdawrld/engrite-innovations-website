@@ -4,12 +4,12 @@ category: diaspora
 title: Explore from Abroad
 scenario: Diaspora Buyer — Crest Residence
 outcomes:
-  - label: Studio (Off-Plan)
-    value: ₦40M
-  - label: 1BR (Off-Plan)
+  - label: Studio
     value: ₦60M
-  - label: 2BR (Off-Plan)
-    value: ₦80M
+  - label: Mini
+    value: ₦90M
+  - label: 2 Bed
+    value: ₦120M
   - label: Consultation
     value: Remote-friendly
 description: >-

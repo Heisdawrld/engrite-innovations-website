@@ -17,9 +17,11 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  const realtorUrl = `https://wa.me/${SETTINGS.contact.whatsappNumber}?text=Hi%20Engrite%2C%20I%20would%20like%20to%20become%20a%20realtor%20and%20learn%20about%20your%20property%20partnership%20programme.`;
+
   return (
-    <footer className="mt-auto bg-[#081534] text-white">
-      <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+    <footer className="mt-auto bg-[#071128] text-white">
+      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10 lg:py-18">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
@@ -27,7 +29,7 @@ export function Footer() {
               <Logo variant="footer" />
               <div className="text-[12px] font-bold uppercase tracking-[0.18em] leading-tight text-white">
                 ENGRITE INNOVATIONS
-                <small className="block text-[9px] font-medium uppercase tracking-[0.2em] text-[#7fd89a]">
+                <small className="block text-[9px] font-medium uppercase tracking-[0.2em] text-[#9be15d]">
                   LTD. — REAL ESTATE
                 </small>
               </div>
@@ -35,19 +37,15 @@ export function Footer() {
             <p className="mt-5 max-w-[280px] text-[13px] font-light leading-[1.85] text-white/50">
               {SETTINGS.footer.aboutBlurb}
             </p>
-            {/* Trust badges */}
             <div className="mt-5 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1.5 border border-white/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white/60">
+              <span className="border border-white/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/55">
                 RC {SETTINGS.company.rcNumber}
               </span>
-              <span className="inline-flex items-center gap-1.5 border border-white/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white/60">
-                Licensed Surveyors
-              </span>
-              <span className="inline-flex items-center gap-1.5 border border-white/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white/60">
+              <span className="border border-white/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/55">
                 Est. {SETTINGS.company.established}
               </span>
             </div>
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex gap-2.5">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
@@ -55,7 +53,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="flex h-11 w-11 items-center justify-center border border-white/10 text-white/35 transition-all hover:border-[#3fc066] hover:text-[#7fd89a]"
+                  className="flex h-10 w-10 items-center justify-center border border-white/12 text-white/45 transition-colors hover:border-[#9be15d] hover:text-[#9be15d]"
                 >
                   <social.icon className="h-4 w-4" />
                 </a>
@@ -63,62 +61,68 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Projects */}
+          {/* Developments */}
           <div>
-            <h3 className="mb-5 text-[9px] font-bold uppercase tracking-[0.24em] text-white/30">
-              Projects
+            <h3 className="mb-5 text-[9px] font-bold uppercase tracking-[0.24em] text-white/35">
+              Developments
             </h3>
-            <ul className="flex flex-col gap-4 sm:gap-3">
-              {["Sinai Spaces", "Sinai Residence", "Crest Residence"].map((p) => (
-                <li key={p}>
-                  <Link
-                    href="/#projects"
-                    className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]"
-                  >
-                    {p}
-                  </Link>
-                </li>
-              ))}
+            <ul className="flex flex-col gap-3">
+              <li>
+                <Link href="/properties/crest-residence" className="text-[13px] font-light text-white/60 transition-colors hover:text-[#9be15d]">
+                  Crest Residence
+                </Link>
+              </li>
+              <li>
+                <Link href="/properties/sinai-residence" className="text-[13px] font-light text-white/60 transition-colors hover:text-[#9be15d]">
+                  Sinai Residence
+                </Link>
+              </li>
+              <li>
+                <Link href="/properties/sinai-spaces" className="text-[13px] font-light text-white/60 transition-colors hover:text-[#9be15d]">
+                  Sinai Spaces
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Invest */}
+          {/* Ownership */}
           <div>
-            <h3 className="mb-5 text-[9px] font-bold uppercase tracking-[0.24em] text-white/30">
-              Invest
+            <h3 className="mb-5 text-[9px] font-bold uppercase tracking-[0.24em] text-white/35">
+              Ownership
             </h3>
-            <ul className="flex flex-col gap-4 sm:gap-3">
-              <li><Link href="/#invest" className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]">Live or Earn</Link></li>
-              <li><Link href="/#invest" className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]">17-Year Lease</Link></li>
-              <li><Link href="/#invest" className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]">Investment Illustration</Link></li>
-              <li><Link href="/#invest" className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]">ROI Calculator</Link></li>
-              <li><Link href="/#contact" className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]">Realtor Programme</Link></li>
+            <ul className="flex flex-col gap-3">
+              <li><Link href="/#invest" className="text-[13px] font-light text-white/60 transition-colors hover:text-[#9be15d]">Live or Earn</Link></li>
+              <li><Link href="/#diaspora" className="text-[13px] font-light text-white/60 transition-colors hover:text-[#9be15d]">Diaspora Desk</Link></li>
+              <li>
+                <a href={realtorUrl} target="_blank" rel="noopener noreferrer" className="text-[13px] font-light text-white/60 transition-colors hover:text-[#9be15d]">
+                  Realtor Partnership
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Company */}
           <div>
-            <h3 className="mb-5 text-[9px] font-bold uppercase tracking-[0.24em] text-white/30">
+            <h3 className="mb-5 text-[9px] font-bold uppercase tracking-[0.24em] text-white/35">
               Company
             </h3>
-            <ul className="flex flex-col gap-4 sm:gap-3">
-              <li><Link href="/#about" className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]">About Us</Link></li>
-              <li><Link href="/#faq" className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]">FAQ</Link></li>
-              <li><Link href="/#invest" className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]">Investment Scenario</Link></li>
-              <li><Link href="/#contact" className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]">Contact</Link></li>
-              <li><Link href="/privacy" className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]">Privacy</Link></li>
-              <li><Link href="/terms" className="text-[13px] font-light text-white/55 transition-colors hover:text-[#9be15d]">Website Terms</Link></li>
+            <ul className="flex flex-col gap-3">
+              <li><Link href="/#about" className="text-[13px] font-light text-white/60 transition-colors hover:text-[#9be15d]">About Engrite</Link></li>
+              <li><Link href="/#faq" className="text-[13px] font-light text-white/60 transition-colors hover:text-[#9be15d]">FAQ</Link></li>
+              <li><Link href="/#contact" className="text-[13px] font-light text-white/60 transition-colors hover:text-[#9be15d]">Contact</Link></li>
+              <li><Link href="/privacy" className="text-[13px] font-light text-white/60 transition-colors hover:text-[#9be15d]">Privacy Notice</Link></li>
+              <li><Link href="/terms" className="text-[13px] font-light text-white/60 transition-colors hover:text-[#9be15d]">Website Terms</Link></li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 bg-[#239540] px-4 py-5 text-center sm:flex-row sm:px-10 sm:text-left">
-        <p className="text-[11px] font-light text-white/75">
-          {SETTINGS.footer.copyright} · {SETTINGS.contact.address}
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-4 text-[11px]">
-          <span className="font-serif text-[13px] italic text-white/60">
+      <div className="border-t border-white/10 bg-[#050c1d]">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-4 py-5 text-center sm:flex-row sm:px-6 lg:px-10 sm:text-left">
+          <p className="text-[11px] font-light text-white/45">
+            {SETTINGS.footer.copyright} · {SETTINGS.contact.address}
+          </p>
+          <span className="font-serif text-[13px] italic text-white/45">
             {SETTINGS.company.tagline}
           </span>
         </div>

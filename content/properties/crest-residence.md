@@ -13,11 +13,10 @@ gallery:
   - /img/crest-residence-aerial-v2.webp
   - /img/crest-residence-rooftop-v2.webp
   - /uploads/whatsapp-image-2026-11-13-at-10.01.23-am.jpeg
-  - /uploads/whatsapp-image-2026-11-13-at-10.01.23-am.jpeg
 startingPrice: 60000000
 annualReturn: 14
 units:
-  - name: Studio Apartment — Under Construction
+  - name: Studio Apartment
     price: 60000000
     size: Studio
     rentalYield: 14% target gross yield
@@ -26,9 +25,9 @@ units:
       - Pool access
       - Gym access
       - Elevator
-  - name: 1 Bedroom Apartment — Under Construction
-    price: 89999999
-    size: 1 bedroom
+  - name: Mini Flat (1 Bedroom)
+    price: 90000000
+    size: Mini flat
     rentalYield: 14% target gross yield
     features:
       - Fitted kitchen
@@ -36,7 +35,7 @@ units:
       - Pool access
       - Gym access
       - Elevator
-  - name: 2 Bedroom Apartment — Under Construction
+  - name: 2 Bedroom Apartment
     price: 120000000
     size: 2 bedroom
     rentalYield: 14% target gross yield
@@ -94,6 +93,56 @@ tourScenes:
   - id: matterport-preview
     title: 360° Tour Preview
     image: /img/crest-residence-cover-v2.webp
+mediaGallery:
+  - src: /img/crest-residence-cover-v2.webp
+    caption: Crest Residence signature evening perspective — Gbagada Phase 1
+    category: exterior
+  - src: /img/ig/crest-residence-living.webp
+    caption: Open-plan living room with marble feature wall and ambient LED cove lighting
+    category: interior
+  - src: /img/ig/crest-residence-kitchen.webp
+    caption: Fitted kitchenette with waterfall island bar, warm timber cabinetry, and designer lighting
+    category: interior
+  - src: /img/ig/crest-residence-pool.webp
+    caption: Ground-level swimming pool and landscaped resident lounge deck
+    category: interior
+  - src: /uploads/whatsapp-image-2026-11-13-at-10.01.23-am.jpeg
+    caption: On-site borehole water infrastructure drilling in Gbagada Phase 1
+    category: actual
+    date: Nov 2026
+  - src: /img/crest-residence-rooftop-v2.webp
+    caption: Rooftop lounge and wellness terrace
+    category: interior
+  - src: /img/crest-residence-aerial-v2.webp
+    caption: Aerial massing and rooftop pergola lounge — Gbagada Phase 1
+    category: exterior
+handoverMedia:
+  eyebrow: Site Update Reel
+  title: Active Foundation Works in Gbagada
+  summary: Ongoing groundwork and steel-reinforcement foundation works on site at Crest Residence, Gbagada Phase 1.
+  videoSrc: /video/crest-rooftop-aerial.mp4
+  posterSrc: /img/crest-residence-cover-v2.webp
+  instagramUrl: https://www.instagram.com/engriteinnovations_/reel/DhNantNogM-/
+  date: Dec 2026 · Gbagada Phase 1
+milestones:
+  - stage: Site Mobilisation & Borehole Infrastructure
+    date: Nov 2026
+    status: completed
+    summary: Site clearing, perimeter setup, and borehole water infrastructure completed on site.
+    photos:
+      - /uploads/whatsapp-image-2026-11-13-at-10.01.23-am.jpeg
+  - stage: Substructure & Foundation Works
+    date: In Progress
+    status: active
+    summary: Excavation and reinforced concrete foundation works across the building footprint.
+  - stage: Superstructure & Elevator Core
+    date: Upcoming
+    status: upcoming
+    summary: Multi-storey concrete frame, elevator shaft construction, and rooftop deck slab.
+  - stage: Finishes, Rooftop Amenities & Handover
+    date: Upcoming
+    status: upcoming
+    summary: Swimming pool, rooftop gym, fitted kitchens, power systems, and resident key handover.
 useCases:
   - Live in it — luxury Gbagada address with full amenities
   - Explore managed rental income using the 14% target gross-yield assumption

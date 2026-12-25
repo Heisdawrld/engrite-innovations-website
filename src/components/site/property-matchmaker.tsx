@@ -197,22 +197,11 @@ export function PropertyMatchmaker() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="concierge-trigger group fixed bottom-5 left-4 z-40 flex min-h-13 items-center gap-3 overflow-hidden border border-white/15 bg-[#071128]/94 px-4 pr-5 text-left text-white shadow-[0_20px_60px_rgba(7,17,40,0.32)] backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-[#9be15d]/60 sm:bottom-6 sm:left-6"
-        aria-label="Find the Engrite property that best matches your needs"
+        className="group inline-flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#071128] transition-colors hover:text-[#1f7f39]"
       >
-        <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#9be15d] text-[#071128]">
-          <span className="absolute inset-0 animate-ping rounded-full bg-[#9be15d]/30" aria-hidden="true" />
-          <Compass className="relative h-4 w-4" />
-        </span>
-        <span>
-          <span className="block text-[7px] font-bold uppercase tracking-[0.2em] text-[#9be15d]">
-            60-second concierge
-          </span>
-          <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.13em]">
-            Find your property
-          </span>
-        </span>
-        <ArrowUpRight className="ml-1 hidden h-4 w-4 text-white/55 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:block" />
+        <Compass className="h-4 w-4 text-[#1f7f39]" />
+        <span>Find your match in 60 seconds</span>
+        <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>

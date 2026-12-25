@@ -4,7 +4,6 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { CurrencyProvider } from "@/components/providers/currency-provider";
 import { LanguageProvider } from "@/components/providers/language-provider";
-import { MotionDirector } from "@/components/site/motion-director";
 import { SETTINGS } from "@/lib/settings";
 
 const playfair = Playfair_Display({
@@ -192,7 +191,6 @@ export default function RootLayout({
       >
         <LanguageProvider>
           <CurrencyProvider>
-            <MotionDirector />
             {children}
             <Toaster />
           </CurrencyProvider>
